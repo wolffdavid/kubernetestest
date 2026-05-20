@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: meine-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: meine-app
+  template:
+    metadata:
+      labels:
+        app: meine-app
+    spec:
+      containers:
+      - name: meine-app
+        image: davidwolffrvm/meine-app:v3
+        ports:
+        - containerPort: 3000
+        envFrom:
+        - configMapRef:
+            name: meine-app-config
+        - secretRef:
+            name: meine-app-secret
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 3000
+          initialDelaySeconds: 10
+          periodSeconds: 5
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 3000
+          initialDelaySeconds: 5
+          periodSeconds: 3

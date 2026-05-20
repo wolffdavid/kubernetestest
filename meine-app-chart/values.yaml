@@ -1,0 +1,15 @@
+replicaCount: 4
+
+image:
+  repository: davidwolffrvm/meine-app
+  tag: v3
+
+service:
+  port: 80
+  targetPort: 3000
+
+db:
+  host: datenbank
+  name: meinedb
+  user: admin
+  password: supergeheimespasswort123
